@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catan Strategy Guide — OWS Hybrid</title>
+  <style>
+    :root {
+      --sidebar-w: 280px;
+      --transition: 0.25s ease;
+    }
+
+    [data-theme="light"] {
+      --bg: #f5f5f0;
+      --bg-sidebar: #eae8e0;
+      --bg-card: #ffffff;
+      --text: #1a1a1a;
+      --text-muted: #555;
+      --border: #d4d0c8;
+      --accent: #b45309;
+      --accent-light: #fef3c7;
+      --link: #92400e;
+      --active-bg: #fde68a;
+      --table-stripe: #faf8f2;
+      --tag-bg: #fef3c7;
+      --tag-text: #92400e;
+      --code-bg: #f0ece4;
+      --scrollbar-thumb: #c4c0b8;
+    }
+
+    [data-theme="dark"] {
+      --bg: #121212;
+      --bg-sidebar: #1a1a1a;
+      --bg-card: #1e1e1e;
+      --text: #e0ddd5;
+      --text-muted: #888;
+      --border: #2a2a2a;
+      --accent: #f59e0b;
+      --accent-light: #422006;
+      --link: #fbbf24;
+      --active-bg: #362a10;
+      --table-stripe: #161616;
+      --tag-bg: #362a10;
+      --tag-text: #fbbf24;
+      --code-bg: #252525;
+      --scrollbar-thumb: #3a3a3a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background var(--transition), color var(--transition);
+      line-height: 1.7;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0; left: 0;
+      width: var(--sidebar-w);
+      height: 100vh;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      z-index: 100;
+      transition: transform var(--transition), background var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar-header {
+      padding: 20px 16px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .sidebar-header h2 {
+      font-size: 15px;
+      letter-spacing: 0.5px;
+      color: var(--accent);
+    }
+
+    .theme-toggle {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 8px;
+      cursor: pointer;
+      font-size: 16px;
+      color: var(--text);
+      transition: border-color var(--transition);
+    }
+    .theme-toggle:hover { border-color: var(--accent); }
+
+    .sidebar nav {
+      padding: 12px 0;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .sidebar nav a {
+      display: block;
+      padding: 6px 16px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13px;
+      border-left: 3px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .sidebar nav a:hover {
+      color: var(--text);
+      background: var(--active-bg);
+    }
+
+    .sidebar nav a.active {
+      color: var(--accent);
+      border-left-color: var(--accent);
+      background: var(--active-bg);
+      font-weight: 600;
+    }
+
+    .sidebar nav .nav-section {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--text-muted);
+      padding: 16px 16px 4px;
+      pointer-events: none;
+    }
+
+    .sidebar nav a.sub {
+      padding-left: 28px;
+      font-size: 12px;
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      position: fixed;
+      top: 12px; left: 12px;
+      z-index: 200;
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      cursor: pointer;
+      font-size: 18px;
+      color: var(--text);
+    }
+
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 50;
+    }
+
+    /* Content */
+    .content {
+      margin-left: var(--sidebar-w);
+      max-width: 800px;
+      padding: 40px 48px 120px;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+      color: var(--accent);
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 40px;
+    }
+
+    h2 {
+      font-size: 22px;
+      margin: 48px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    h3 {
+      font-size: 16px;
+      margin: 28px 0 10px;
+      color: var(--accent);
+    }
+
+    p { margin-bottom: 14px; }
+
+    ul, ol {
+      margin: 0 0 16px 20px;
+    }
+
+    li { margin-bottom: 6px; }
+
+    strong { color: var(--accent); font-weight: 600; }
+
+    .tag {
+      display: inline-block;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-right: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      margin: 16px 0;
+      transition: background var(--transition);
+    }
+
+    .card h4 {
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: var(--accent);
+    }
+
+    .card p, .card li { font-size: 14px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+
+    th {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid var(--border);
+      color: var(--accent);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    td {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tr:nth-child(even) td { background: var(--table-stripe); }
+
+    code {
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 13px;
+    }
+
+    .tip {
+      border-left: 3px solid var(--accent);
+      padding: 12px 16px;
+      margin: 16px 0;
+      background: var(--accent-light);
+      border-radius: 0 6px 6px 0;
+      font-size: 14px;
+    }
+
+    .sidebar::-webkit-scrollbar,
+    .content::-webkit-scrollbar { width: 6px; }
+    .sidebar::-webkit-scrollbar-thumb,
+    .content::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-thumb);
+      border-radius: 3px;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .hamburger { display: block; }
+      .overlay.open { display: block; }
+      .content { margin-left: 0; padding: 60px 20px 100px; }
+    }
+  </style>
+</head>
+<body>
+
+<button class="hamburger" onclick="toggleSidebar()" aria-label="Menu">&#9776;</button>
+<div class="overlay" onclick="toggleSidebar()"></div>
+
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <h2>CATAN GUIDE</h2>
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme"></button>
+  </div>
+  <nav>
+    <div class="nav-section">Strategy</div>
+    <a href="#overview">Overview</a>
+    <a href="#ows-defined" class="sub">OWS Defined</a>
+    <a href="#full-vs-hybrid" class="sub">Full vs Hybrid</a>
+
+    <div class="nav-section">Pre-Game</div>
+    <a href="#board-reading">Board Reading</a>
+    <a href="#sand-tile" class="sub">Sand Tile Method</a>
+    <a href="#common-pairs" class="sub">Common Pairs</a>
+    <a href="#corners" class="sub">Corner Opportunities</a>
+    <a href="#resource-scarcity" class="sub">Resource Scarcity</a>
+
+    <div class="nav-section">Placement</div>
+    <a href="#placement">Placement Phase</a>
+    <a href="#production-flexibility" class="sub">Production + Flexibility</a>
+    <a href="#calculating" class="sub">Calculating Positions</a>
+    <a href="#simulating" class="sub">Simulating Opponents</a>
+    <a href="#defensive" class="sub">Defensive Placements</a>
+    <a href="#roads" class="sub">Road Pointing</a>
+    <a href="#second-settlement" class="sub">Second Settlement</a>
+    <a href="#coordinated-rolls" class="sub">Coordinated Rolls</a>
+
+    <div class="nav-section">Gameplay</div>
+    <a href="#early-game">Early Game</a>
+    <a href="#mid-game">Mid Game</a>
+    <a href="#late-game">Late Game</a>
+
+    <div class="nav-section">Reference</div>
+    <a href="#win-conditions">Win Conditions</a>
+    <a href="#quick-reference">Quick Reference</a>
+  </nav>
+</aside>
+
+<main class="content">
+  <h1>Catan Strategy Guide</h1>
+  <p class="subtitle">OWS Hybrid &mdash; compiled from tournament gameplay and grandmaster analysis</p>
+
+  <!-- ===== OVERVIEW ===== -->
+  <section id="overview">
+    <h2>Overview</h2>
+    <p>The Ore/Wheat/Sheep (OWS) strategy is widely considered the strongest approach in competitive Catan. It focuses on generating points through cities and development cards rather than road-based expansion.</p>
+
+    <h3 id="ows-defined">What is OWS?</h3>
+    <p>OWS is a strategy that prioritizes ore, wheat, and sheep production to efficiently buy <strong>cities</strong> and <strong>development cards</strong>. Instead of spreading across the board with roads and settlements, you concentrate production on three key resources and convert them into high-value plays.</p>
+
+    <h3 id="full-vs-hybrid">Full OWS vs Hybrid</h3>
+    <div class="card">
+      <h4>Full OWS</h4>
+      <ul>
+        <li>Both starting settlements on <strong>only</strong> ore, wheat, and sheep</li>
+        <li>Extremely difficult to build roads/settlements</li>
+        <li>Primary win condition: cities + Largest Army + hidden VPs</li>
+        <li>Strongest at getting Largest Army consistently</li>
+        <li>Becomes <strong>unblockable</strong> with 2 hexes of each resource</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Hybrid OWS</h4>
+      <ul>
+        <li>Core ore/wheat/sheep with a splash of <strong>wood or brick</strong></li>
+        <li>More flexible &mdash; can sometimes contest Longest Road</li>
+        <li>Still primarily targets Largest Army</li>
+        <li>Can trade surplus resources more effectively</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== BOARD READING ===== -->
+  <section id="board-reading">
+    <h2>Board Reading</h2>
+    <p>Before picking a single spot, read the board. This takes 15&ndash;30 seconds and determines your entire game.</p>
+
+    <h3 id="sand-tile">The Sand Tile Method</h3>
+    <p>The desert's position tells you how much space exists on the board:</p>
+    <div class="card">
+      <h4>Outer Ring</h4>
+      <p>Tons of space. Free-hex spots likely available for your second settlement. Middle of the board stays open. You can often grab a strong 3-hex spot.</p>
+    </div>
+    <div class="card">
+      <h4>Second Ring</h4>
+      <p>Fewer free-hex spots. Look for strong <strong>coastal (2-hex) spots</strong> as your backup. Work backwards from the coastal spot to pick your first settlement.</p>
+    </div>
+    <div class="card">
+      <h4>Center</h4>
+      <p>Spots around the desert open up. The 4-3-11 type spots near sand become available. Also check coastal options.</p>
+    </div>
+
+    <h3 id="common-pairs">Common Pairs Method</h3>
+    <p>Identify which resource combinations appear together in multiple strong spots. If the board has many high-producing wood+sheep spots, <strong>everyone</strong> will have those and they become untradeable. Go the opposite direction &mdash; take the scarce resources.</p>
+    <div class="tip">If every good spot on the board has wood and sheep, pick the ore/wheat/brick spots instead. Your resources will be rarer and more tradeable.</div>
+
+    <h3 id="corners">Corner Opportunities</h3>
+    <p>Corner hexes (the six corners of the board) only allow <strong>one free-hex spot</strong> adjacent to them. This is useful in two ways:</p>
+    <ul>
+      <li>If someone takes one side of a corner, the other side is <strong>guaranteed open</strong></li>
+      <li>Pick a first settlement that works with <strong>both</strong> possible corner outcomes</li>
+      <li>Corner ore or wheat hexes rarely get robber-blocked since only one player sits on them (solo-blocking is inefficient)</li>
+    </ul>
+
+    <h3 id="resource-scarcity">Resource Scarcity</h3>
+    <ul>
+      <li>Count how many players can hit <strong>4+ ore pips</strong>. If only one viable ore cluster exists, grab it.</li>
+      <li>Ore and wheat are the most valuable resources &mdash; corner spots for these are premium</li>
+      <li>Spots with <strong>7+ pips and a strong port</strong> often get taken over raw high-production spots</li>
+      <li>Beginners chase 5-resource setups &mdash; top players play anything with enough production</li>
+    </ul>
+  </section>
+
+  <!-- ===== PLACEMENT PHASE ===== -->
+  <section id="placement">
+    <h2>Placement Phase</h2>
+
+    <h3 id="production-flexibility">Production + Flexibility Framework</h3>
+    <p>Two criteria determine your pick:</p>
+    <ol>
+      <li><strong>Production:</strong> Minimum 10 pips across two settlements</li>
+      <li><strong>Flexibility:</strong> Resource diversity, port access, complementary outs</li>
+    </ol>
+    <p>For OWS specifically, the minimum thresholds are:</p>
+    <table>
+      <tr><th>Resource</th><th>Min Pips</th><th>Notes</th></tr>
+      <tr><td>Ore</td><td>4</td><td>Non-negotiable. Without this, cities stall.</td></tr>
+      <tr><td>Wheat</td><td>4</td><td>Needed for both cities and dev cards.</td></tr>
+      <tr><td>Sheep</td><td>3</td><td>Only used for dev cards, so slightly less critical.</td></tr>
+    </table>
+
+    <h3 id="calculating">Calculating Positions</h3>
+    <p>Drew's method for evaluating candidate spots:</p>
+    <ol>
+      <li><strong>Scan</strong> &mdash; identify all 10+ pip spots on the board, mentally "tack" them</li>
+      <li><strong>Filter by diversity</strong> &mdash; 3 unique resources &gt; 2 unique resources</li>
+      <li><strong>Check ports</strong> &mdash; at least one 3:1 or a useful 2:1 within reach</li>
+      <li><strong>Evaluate complementary outs</strong> &mdash; what pairs well with each candidate for your second pick?</li>
+      <li><strong>Narrow to 3&ndash;4 candidates</strong>, then simulate forward</li>
+    </ol>
+
+    <h3 id="simulating">Simulating Opponent Placements</h3>
+    <div class="tip">The highest-production spot isn't always the best first pick. You must simulate what 2nd, 3rd, and 4th will do in response.</div>
+    <p>The simulation process:</p>
+    <ol>
+      <li>Place your candidate first pick</li>
+      <li>Ask: what's the best remaining spot for 2nd? Place it.</li>
+      <li>3rd typically takes the <strong>rarest resource</strong> &mdash; this gives them flexibility since they don't know what 4th will do</li>
+      <li>4th drops two settlements &mdash; predict both based on what pairs well</li>
+      <li>Now evaluate: what's left for your second settlement? Is it complementary?</li>
+    </ol>
+    <p>Repeat for each candidate first pick. The winner is the one that leaves <strong>you</strong> best off after all placements, not the one with the highest raw production.</p>
+    <div class="card">
+      <h4>Example</h4>
+      <p>In Drew's analysis, taking 9-5-10 first (13 pips) looked great but gave 2nd player access to both 8-5-10 AND 9-4-11, creating a monster position for the opponent. Taking 8-5-10 first (also strong) balanced the board better and left no monster position for anyone else.</p>
+    </div>
+
+    <h3 id="defensive">Defensive Placements</h3>
+    <p>Don't only think "what benefits me" &mdash; also think "what would be devastating if my opponent gets this?"</p>
+    <ul>
+      <li>If letting opponent have a spot creates a monster, <strong>deny it</strong> even at slight personal cost</li>
+      <li>This is especially critical for your second settlement when only one player places after you</li>
+      <li>World championship example: taking the 8-4-3 defensively to prevent an opponent's monster setup, even though other spots produced slightly more</li>
+    </ul>
+
+    <h3 id="roads">Road Pointing Rules</h3>
+    <ul>
+      <li><strong>Always point toward two potential settlement spots</strong>, not one</li>
+      <li>For OWS on the 6-4-11: pointing right created two potential spots; pointing left created only one</li>
+      <li>Consider <strong>starting roads</strong> &mdash; if you have wood+brick in hand, you can drop a road turn 1 and win expansion races</li>
+      <li>Be aware of opponents with starting roads who can cut you off</li>
+      <li>The "safe" road for OWS is often pointing <strong>downward/toward coast</strong> since it's harder for opponents to contest</li>
+    </ul>
+
+    <h3 id="second-settlement">Second Settlement Strategy</h3>
+    <p>A common first-position rule: <strong>check the edges of the board</strong> for your second settlement.</p>
+    <ul>
+      <li>Edge/coastal spots are most likely to survive to your second pick</li>
+      <li>Work backwards &mdash; find the likely open edge spot, then confirm your first pick pairs well with it</li>
+      <li>The 6-9-10 was the best first pick in one example because both the 8-3 and 8-10 edge spots complemented it, and at least one was guaranteed open</li>
+    </ul>
+
+    <h3 id="coordinated-rolls">Coordinated Rolls</h3>
+    <p>Having paired resources on the same number is extremely powerful:</p>
+    <ul>
+      <li><strong>Ore + wheat on the same number</strong> (e.g., both on 6): every roll of that number funds a city or dev card</li>
+      <li><strong>Wood + brick on the same number</strong>: every roll funds a road</li>
+      <li>World champion Heish won by placing on 6-ore and 6-wheat &mdash; every 6 rolled moved him toward a city</li>
+      <li>This principle applies even when you're on only 3 resources. If opponents produce the complementary resource on the same number, they'll <strong>want to trade</strong> with you when it rolls</li>
+    </ul>
+  </section>
+
+  <!-- ===== EARLY GAME ===== -->
+  <section id="early-game">
+    <h2>Early Game</h2>
+    <div class="card">
+      <h4>Priority: Secure Your Expansion</h4>
+      <p>If a neighbor threatens to road-block (plow) your only settlement spot, spend resources to block them first &mdash; even if it means an inefficient build. Losing your expansion spot is far worse than wasting a card or two.</p>
+    </div>
+    <ul>
+      <li><strong>Steal/block proactively</strong> from neighbors who threaten your expansion, not reactively</li>
+      <li>If you <em>must</em> steal from someone early, it's not personal &mdash; it's about denying the plow</li>
+      <li>Don't settle on low-production spots just for the sake of settling. If the expansion spot doesn't produce well, <strong>buy dev cards instead</strong></li>
+      <li>Getting plowed isn't always catastrophic &mdash; it shifts table perception ("Red's not the leader anymore") and you still get what you need if you've planned a backup</li>
+      <li>Look for <strong>double resource starts</strong> (e.g., double wood) that let you 3:1 port into a brick for defensive roads</li>
+    </ul>
+  </section>
+
+  <!-- ===== MID GAME ===== -->
+  <section id="mid-game">
+    <h2>Mid Game</h2>
+
+    <h3>Cities Before Settlements</h3>
+    <p>When your starting spots have strong numbers, an 8-5-4 city <strong>massively</strong> outproduces a mediocre third settlement. Prioritize your first city on the highest-pip spot.</p>
+
+    <h3>Dev Card Engine</h3>
+    <ul>
+      <li>Buy dev cards <strong>consistently</strong> &mdash; aim for 5&ndash;7 per game</li>
+      <li>When the settlement spot doesn't produce much, dev cards advance your game more than settling</li>
+      <li>Each dev card either gives you a knight (army race), a VP (hidden points), or a power card</li>
+    </ul>
+
+    <h3>Knight Usage</h3>
+    <ul>
+      <li>Use knights <strong>defensively</strong> &mdash; protect your ore and wheat hexes from the robber</li>
+      <li>Don't play knights aggressively just for steals unless it's critical</li>
+      <li>Save knights to defend key hexes; the eight-ore and four-wheat need to stay unblocked</li>
+      <li>Capitalize on opponents' misplayed knights (e.g., if they unblock your ore by moving the robber elsewhere)</li>
+    </ul>
+
+    <h3>Trading</h3>
+    <ul>
+      <li><strong>Trade aggressively, volume over quality</strong> &mdash; offer many trades even if most get rejected</li>
+      <li>In one game: 29 trades offered, only 1 accepted &mdash; but that 1 trade was game-winning</li>
+      <li>Fewer visible VPs = opponents trade with you more freely (OWS advantage with hidden dev card VPs)</li>
+      <li>Be aware of "scam" trades in ranked games &mdash; opponents may accept and then back out or exploit the deal</li>
+      <li>You can also lie about trades ("yes I'll do it") strategically, though this is controversial</li>
+    </ul>
+  </section>
+
+  <!-- ===== LATE GAME ===== -->
+  <section id="late-game">
+    <h2>Late Game</h2>
+
+    <h3>Monopoly Timing</h3>
+    <ul>
+      <li><strong>Hold monopoly cards until resources accumulate</strong> on the board</li>
+      <li>Don't fire them early for 2 cards when patience gets you 5+</li>
+      <li>Set up monos by blocking key hexes to let resources pile up, then unblocking and waiting for the roll</li>
+      <li>Wheat and ore monos are the most impactful; sheep mono is only defensive</li>
+    </ul>
+
+    <h3>Table Reads</h3>
+    <ul>
+      <li>Track opponent <strong>dev card counts</strong> to gauge knight and monopoly threats</li>
+      <li>If an opponent has 3+ unplayed dev cards, they likely have a knight or monopoly &mdash; plan accordingly</li>
+      <li>Before committing to a risky play (like holding at 7 cards), read whether opponents can punish you</li>
+      <li>"Does this player have a knight?" is a critical read in late game army races</li>
+    </ul>
+
+    <h3>Sheep Value Crash</h3>
+    <div class="tip">In the late game, sheep plummets in value. No dev cards remain in the deck, and everyone has settled out. Spend sheep early via ports or trades.</div>
+
+    <h3>Critical Decisions</h3>
+    <ul>
+      <li><strong>Don't pass turns hastily</strong> &mdash; one missed road or port trade can cost the game</li>
+      <li>Always consider: should I port and build, or hold for a better roll?</li>
+      <li>Holding at 7 cards is risky but sometimes necessary for a big play</li>
+      <li>When you're one point away, every action must be deliberate</li>
+    </ul>
+
+    <h3>Perception Management</h3>
+    <ul>
+      <li>If you get plowed or look behind, opponents trade with you more freely</li>
+      <li>Hidden VPs from dev cards are your stealth win condition</li>
+      <li>OWS naturally looks weaker on the board than road-based strategies, which is an advantage</li>
+      <li>OWS is excellent at catching up from behind &mdash; a sudden city + army reveal can jump you from 5 to 10</li>
+    </ul>
+  </section>
+
+  <!-- ===== WIN CONDITIONS ===== -->
+  <section id="win-conditions">
+    <h2>Win Conditions</h2>
+    <table>
+      <tr><th>Path</th><th>Components</th></tr>
+      <tr>
+        <td><span class="tag">Primary</span></td>
+        <td>2 cities + Largest Army + 2 settlements + 1&ndash;2 hidden VPs</td>
+      </tr>
+      <tr>
+        <td><span class="tag">Hybrid</span></td>
+        <td>2 cities + Longest Road + 2&ndash;3 settlements</td>
+      </tr>
+      <tr>
+        <td><span class="tag">Pure OWS</span></td>
+        <td>3 cities + Largest Army + hidden VPs</td>
+      </tr>
+    </table>
+    <p>The primary path is most common. You aim for efficient cities and rely on the army race plus hidden VPs to close out. The hybrid path is a fallback when you have enough wood/brick to contest road. Pure OWS requires exceptional ore/wheat production and lots of dev card luck.</p>
+  </section>
+
+  <!-- ===== QUICK REFERENCE ===== -->
+  <section id="quick-reference">
+    <h2>Quick Reference</h2>
+
+    <h3>Placement Checklist</h3>
+    <table>
+      <tr><th>#</th><th>Rule</th></tr>
+      <tr><td>1</td><td>Check sand tile position &mdash; determines board space</td></tr>
+      <tr><td>2</td><td>Identify all 10+ pip spots</td></tr>
+      <tr><td>3</td><td>Count scarce resources &mdash; most valuable to control</td></tr>
+      <tr><td>4</td><td>Filter by diversity: 3 unique resources &gt; 2</td></tr>
+      <tr><td>5</td><td>Check port access within reach</td></tr>
+      <tr><td>6</td><td>Prioritize corner ore/wheat (rarely blocked)</td></tr>
+      <tr><td>7</td><td>Look for coordinated rolls (ore+wheat same number)</td></tr>
+      <tr><td>8</td><td>Simulate all 4 placements &mdash; pick the one that balances best for you</td></tr>
+      <tr><td>9</td><td>Check board edges for 2nd settlement viability</td></tr>
+      <tr><td>10</td><td>Point roads toward 2 settlement spots, not 1</td></tr>
+      <tr><td>11</td><td>Deny monster positions from opponents (defensive picks)</td></tr>
+    </table>
+
+    <h3>OWS Production Minimums</h3>
+    <table>
+      <tr><th>Resource</th><th>Minimum Pips</th></tr>
+      <tr><td>Ore</td><td>4</td></tr>
+      <tr><td>Wheat</td><td>4</td></tr>
+      <tr><td>Sheep</td><td>3</td></tr>
+      <tr><td>Total</td><td>10+ across both settlements</td></tr>
+    </table>
+
+    <h3>Gameplay Priorities by Phase</h3>
+    <table>
+      <tr><th>Phase</th><th>Focus</th></tr>
+      <tr><td>Early</td><td>Secure expansion spot, deny plows, first city on best hex</td></tr>
+      <tr><td>Mid</td><td>City &rarr; dev cards &rarr; army race. Trade aggressively.</td></tr>
+      <tr><td>Late</td><td>Time monopolies, read opponents' cards, don't rush turns</td></tr>
+    </table>
+
+    <h3>Key Principles</h3>
+    <ul>
+      <li>Dev cards &gt; settlements when expansion spots produce poorly</li>
+      <li>Knights are shields, not swords &mdash; defend your hexes first</li>
+      <li>Sheep is worthless late &mdash; spend it early</li>
+      <li>Looking weak is a feature &mdash; hidden VPs win games</li>
+      <li>One good trade out of 29 attempts can win the game</li>
+      <li>OWS catches up from behind &mdash; fewer visible VPs = better trades</li>
+      <li>Corner resources are king &mdash; solo-blocking is rare</li>
+      <li>Never settle just to settle &mdash; if the spot is bad, buy dev cards</li>
+    </ul>
+  </section>
+</main>
+
+<script>
+  // Theme toggle
+  const html = document.documentElement;
+  const toggleBtn = document.querySelector('.theme-toggle');
+
+  function setTheme(theme) {
+    html.setAttribute('data-theme', theme);
+    localStorage.setItem('catan-theme', theme);
+    toggleBtn.textContent = theme === 'dark' ? '\u2600' : '\u263E';
+  }
+
+  function toggleTheme() {
+    setTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  }
+
+  setTheme(localStorage.getItem('catan-theme') || 'dark');
+
+  // Mobile sidebar
+  const sidebar = document.querySelector('.sidebar');
+  const overlay = document.querySelector('.overlay');
+
+  function toggleSidebar() {
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('open');
+  }
+
+  // Close sidebar on link click (mobile)
+  sidebar.querySelectorAll('nav a').forEach(a => {
+    a.addEventListener('click', () => {
+      if (window.innerWidth <= 768) toggleSidebar();
+    });
+  });
+
+  // Active section highlighting
+  const links = document.querySelectorAll('.sidebar nav a[href^="#"]');
+  const sections = [];
+
+  links.forEach(link => {
+    const id = link.getAttribute('href').slice(1);
+    const el = document.getElementById(id);
+    if (el) sections.push({ el, link });
+  });
+
+  function updateActive() {
+    let current = sections[0];
+    const scrollY = window.scrollY + 60;
+
+    for (const s of sections) {
+      if (s.el.offsetTop <= scrollY) current = s;
+    }
+
+    links.forEach(l => l.classList.remove('active'));
+    if (current) current.link.classList.add('active');
+  }
+
+  window.addEventListener('scroll', updateActive, { passive: true });
+  updateActive();
+</script>
+
+</body>
+</html>
