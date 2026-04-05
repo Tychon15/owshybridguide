@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Catan Strategy Guide — OWS Hybrid</title>
+  <title>OWS Hybrid Guide</title>
   <style>
     :root {
       --sidebar-w: 280px;
@@ -308,7 +308,7 @@
   <nav>
     <div class="nav-section">Strategy</div>
     <a href="#overview">Overview</a>
-    <a href="#ows-defined" class="sub">OWS Defined</a>
+    <a href="#ows-defined" class="sub">What is OWS?</a>
     <a href="#full-vs-hybrid" class="sub">Full vs Hybrid</a>
 
     <div class="nav-section">Pre-Game</div>
@@ -330,7 +330,7 @@
 
     <div class="nav-section">Gameplay</div>
     <a href="#early-game">Early Game</a>
-    <a href="#mid-game">Mid Game</a>
+    <a href="#mid-game">Middle Game</a>
     <a href="#late-game">Late Game</a>
 
     <div class="nav-section">Reference</div>
@@ -341,7 +341,7 @@
 
 <main class="content">
   <h1>Catan Strategy Guide</h1>
-  <p class="subtitle">OWS Hybrid &mdash; compiled from tournament gameplay and grandmaster analysis</p>
+  <p class="subtitle">OWS Hybrid, compiled from tournament gameplay and analysis from DyLighted, DandyDrew and Treeckosaurus.</p>
 
   <!-- ===== OVERVIEW ===== -->
   <section id="overview">
@@ -366,7 +366,7 @@
       <h4>Hybrid OWS</h4>
       <ul>
         <li>Core ore/wheat/sheep with a splash of <strong>wood or brick</strong></li>
-        <li>More flexible &mdash; can sometimes contest Longest Road</li>
+        <li>More flexible, can sometimes contest Longest Road</li>
         <li>Still primarily targets Largest Army</li>
         <li>Can trade surplus resources more effectively</li>
       </ul>
@@ -376,7 +376,7 @@
   <!-- ===== BOARD READING ===== -->
   <section id="board-reading">
     <h2>Board Reading</h2>
-    <p>Before picking a single spot, read the board. This takes 15&ndash;30 seconds and determines your entire game.</p>
+    <p>Before picking a single spot, read the board. This takes 15-30 seconds and determines your entire game.</p>
 
     <h3 id="sand-tile">The Sand Tile Method</h3>
     <p>The desert's position tells you how much space exists on the board:</p>
@@ -386,15 +386,15 @@
     </div>
     <div class="card">
       <h4>Second Ring</h4>
-      <p>Fewer free-hex spots. Look for strong <strong>coastal (2-hex) spots</strong> as your backup. Work backwards from the coastal spot to pick your first settlement.</p>
+      <p>Fewer three-hex spots. Look for strong <strong>coastal (2-hex) spots</strong> as your backup. Work backwards from the coastal spot to pick your first settlement.</p>
     </div>
     <div class="card">
       <h4>Center</h4>
-      <p>Spots around the desert open up. The 4-3-11 type spots near sand become available. Also check coastal options.</p>
+      <p>Spots around the desert open up. Also check coastal options.</p>
     </div>
 
     <h3 id="common-pairs">Common Pairs Method</h3>
-    <p>Identify which resource combinations appear together in multiple strong spots. If the board has many high-producing wood+sheep spots, <strong>everyone</strong> will have those and they become untradeable. Go the opposite direction &mdash; take the scarce resources.</p>
+    <p>Identify which resource combinations appear together in multiple strong spots. If the board has many high-producing wood+sheep spots, <strong>everyone</strong> will have those and they become untradeable. Go the opposite direction, take the scarce resources.</p>
     <div class="tip">If every good spot on the board has wood and sheep, pick the ore/wheat/brick spots instead. Your resources will be rarer and more tradeable.</div>
 
     <h3 id="corners">Corner Opportunities</h3>
@@ -408,9 +408,8 @@
     <h3 id="resource-scarcity">Resource Scarcity</h3>
     <ul>
       <li>Count how many players can hit <strong>4+ ore pips</strong>. If only one viable ore cluster exists, grab it.</li>
-      <li>Ore and wheat are the most valuable resources &mdash; corner spots for these are premium</li>
+      <li>Ore and wheat are the most valuable resources, corner spots for these are premium</li>
       <li>Spots with <strong>7+ pips and a strong port</strong> often get taken over raw high-production spots</li>
-      <li>Beginners chase 5-resource setups &mdash; top players play anything with enough production</li>
     </ul>
   </section>
 
@@ -435,11 +434,11 @@
     <h3 id="calculating">Calculating Positions</h3>
     <p>Drew's method for evaluating candidate spots:</p>
     <ol>
-      <li><strong>Scan</strong> &mdash; identify all 10+ pip spots on the board, mentally "tack" them</li>
-      <li><strong>Filter by diversity</strong> &mdash; 3 unique resources &gt; 2 unique resources</li>
-      <li><strong>Check ports</strong> &mdash; at least one 3:1 or a useful 2:1 within reach</li>
-      <li><strong>Evaluate complementary outs</strong> &mdash; what pairs well with each candidate for your second pick?</li>
-      <li><strong>Narrow to 3&ndash;4 candidates</strong>, then simulate forward</li>
+      <li><strong>Scan</strong> and identify all 10+ pip spots on the board, mentally "tack" them</li>
+      <li><strong>Filter by diversity</strong>, 3 unique resources &gt; 2 unique resources</li>
+      <li><strong>Check ports</strong>, at least one 3:1 or a useful 2:1 within reach</li>
+      <li><strong>Evaluate complementary outs</strong>, what pairs well with each candidate for your second pick?</li>
+      <li><strong>Narrow to 3-4 candidates</strong>, then simulate forward</li>
     </ol>
 
     <h3 id="simulating">Simulating Opponent Placements</h3>
@@ -448,39 +447,32 @@
     <ol>
       <li>Place your candidate first pick</li>
       <li>Ask: what's the best remaining spot for 2nd? Place it.</li>
-      <li>3rd typically takes the <strong>rarest resource</strong> &mdash; this gives them flexibility since they don't know what 4th will do</li>
-      <li>4th drops two settlements &mdash; predict both based on what pairs well</li>
+      <li>3rd typically takes the <strong>rarest resource</strong>, this gives them flexibility since they don't know what 4th will do</li>
+      <li>4th drops two settlements, predict both based on what pairs well</li>
       <li>Now evaluate: what's left for your second settlement? Is it complementary?</li>
     </ol>
     <p>Repeat for each candidate first pick. The winner is the one that leaves <strong>you</strong> best off after all placements, not the one with the highest raw production.</p>
-    <div class="card">
-      <h4>Example</h4>
-      <p>In Drew's analysis, taking 9-5-10 first (13 pips) looked great but gave 2nd player access to both 8-5-10 AND 9-4-11, creating a monster position for the opponent. Taking 8-5-10 first (also strong) balanced the board better and left no monster position for anyone else.</p>
-    </div>
 
     <h3 id="defensive">Defensive Placements</h3>
-    <p>Don't only think "what benefits me" &mdash; also think "what would be devastating if my opponent gets this?"</p>
+    <p>Don't only think "what benefits me", also think "what would be devastating if my opponent gets this?"</p>
     <ul>
       <li>If letting opponent have a spot creates a monster, <strong>deny it</strong> even at slight personal cost</li>
       <li>This is especially critical for your second settlement when only one player places after you</li>
-      <li>World championship example: taking the 8-4-3 defensively to prevent an opponent's monster setup, even though other spots produced slightly more</li>
     </ul>
 
     <h3 id="roads">Road Pointing Rules</h3>
     <ul>
       <li><strong>Always point toward two potential settlement spots</strong>, not one</li>
-      <li>For OWS on the 6-4-11: pointing right created two potential spots; pointing left created only one</li>
-      <li>Consider <strong>starting roads</strong> &mdash; if you have wood+brick in hand, you can drop a road turn 1 and win expansion races</li>
+      <li>Consider <strong>starting roads</strong>, if you have wood+brick in hand, you can drop a road turn 1 and win expansion races</li>
       <li>Be aware of opponents with starting roads who can cut you off</li>
-      <li>The "safe" road for OWS is often pointing <strong>downward/toward coast</strong> since it's harder for opponents to contest</li>
+      <li>The "safe" road for OWS is often pointing <strong>toward coast</strong> since it's harder for opponents to contest</li>
     </ul>
 
     <h3 id="second-settlement">Second Settlement Strategy</h3>
     <p>A common first-position rule: <strong>check the edges of the board</strong> for your second settlement.</p>
     <ul>
       <li>Edge/coastal spots are most likely to survive to your second pick</li>
-      <li>Work backwards &mdash; find the likely open edge spot, then confirm your first pick pairs well with it</li>
-      <li>The 6-9-10 was the best first pick in one example because both the 8-3 and 8-10 edge spots complemented it, and at least one was guaranteed open</li>
+      <li>Work backwards; find the likely open edge spot, then confirm your first pick pairs well with it</li>
     </ul>
 
     <h3 id="coordinated-rolls">Coordinated Rolls</h3>
@@ -488,7 +480,7 @@
     <ul>
       <li><strong>Ore + wheat on the same number</strong> (e.g., both on 6): every roll of that number funds a city or dev card</li>
       <li><strong>Wood + brick on the same number</strong>: every roll funds a road</li>
-      <li>World champion Heish won by placing on 6-ore and 6-wheat &mdash; every 6 rolled moved him toward a city</li>
+      <li>World champion Heish won by placing on 6-ore and 6-wheat, every 6 rolled moved him toward a city</li>
       <li>This principle applies even when you're on only 3 resources. If opponents produce the complementary resource on the same number, they'll <strong>want to trade</strong> with you when it rolls</li>
     </ul>
   </section>
@@ -498,13 +490,13 @@
     <h2>Early Game</h2>
     <div class="card">
       <h4>Priority: Secure Your Expansion</h4>
-      <p>If a neighbor threatens to road-block (plow) your only settlement spot, spend resources to block them first &mdash; even if it means an inefficient build. Losing your expansion spot is far worse than wasting a card or two.</p>
+      <p>If a neighbor threatens to road-block (plow) your only settlement spot, spend resources to block them first, even if it means an inefficient build. Losing your expansion spot is far worse than wasting a card or two.</p>
     </div>
     <ul>
       <li><strong>Steal/block proactively</strong> from neighbors who threaten your expansion, not reactively</li>
-      <li>If you <em>must</em> steal from someone early, it's not personal &mdash; it's about denying the plow</li>
+      <li>If you <em>must</em> steal from someone early, it's not personal, it's about denying the plow</li>
       <li>Don't settle on low-production spots just for the sake of settling. If the expansion spot doesn't produce well, <strong>buy dev cards instead</strong></li>
-      <li>Getting plowed isn't always catastrophic &mdash; it shifts table perception ("Red's not the leader anymore") and you still get what you need if you've planned a backup</li>
+      <li>Getting plowed isn't always catastrophic, it shifts table perception ("Red's not the leader anymore") and you still get what you need if you've planned a backup</li>
       <li>Look for <strong>double resource starts</strong> (e.g., double wood) that let you 3:1 port into a brick for defensive roads</li>
     </ul>
   </section>
@@ -518,14 +510,14 @@
 
     <h3>Dev Card Engine</h3>
     <ul>
-      <li>Buy dev cards <strong>consistently</strong> &mdash; aim for 5&ndash;7 per game</li>
+      <li>Buy dev cards <strong>consistently</strong>, aim for 5-7 per game</li>
       <li>When the settlement spot doesn't produce much, dev cards advance your game more than settling</li>
       <li>Each dev card either gives you a knight (army race), a VP (hidden points), or a power card</li>
     </ul>
 
     <h3>Knight Usage</h3>
     <ul>
-      <li>Use knights <strong>defensively</strong> &mdash; protect your ore and wheat hexes from the robber</li>
+      <li>Use knights <strong>defensively</strong>, protect your ore and wheat hexes from the robber</li>
       <li>Don't play knights aggressively just for steals unless it's critical</li>
       <li>Save knights to defend key hexes; the eight-ore and four-wheat need to stay unblocked</li>
       <li>Capitalize on opponents' misplayed knights (e.g., if they unblock your ore by moving the robber elsewhere)</li>
@@ -533,10 +525,10 @@
 
     <h3>Trading</h3>
     <ul>
-      <li><strong>Trade aggressively, volume over quality</strong> &mdash; offer many trades even if most get rejected</li>
-      <li>In one game: 29 trades offered, only 1 accepted &mdash; but that 1 trade was game-winning</li>
+      <li><strong>Trade aggressively, volume over quality</strong>, offer many trades even if most get rejected</li>
+      <li>In one game: 29 trades offered, only 1 accepted, but that 1 trade was game-winning</li>
       <li>Fewer visible VPs = opponents trade with you more freely (OWS advantage with hidden dev card VPs)</li>
-      <li>Be aware of "scam" trades in ranked games &mdash; opponents may accept and then back out or exploit the deal</li>
+      <li>Be aware of "scam" trades in ranked games, opponents may accept and then back out or exploit the deal</li>
       <li>You can also lie about trades ("yes I'll do it") strategically, though this is controversial</li>
     </ul>
   </section>
@@ -556,7 +548,7 @@
     <h3>Table Reads</h3>
     <ul>
       <li>Track opponent <strong>dev card counts</strong> to gauge knight and monopoly threats</li>
-      <li>If an opponent has 3+ unplayed dev cards, they likely have a knight or monopoly &mdash; plan accordingly</li>
+      <li>If an opponent has 3+ unplayed dev cards, they likely have a knight or monopoly, plan accordingly</li>
       <li>Before committing to a risky play (like holding at 7 cards), read whether opponents can punish you</li>
       <li>"Does this player have a knight?" is a critical read in late game army races</li>
     </ul>
@@ -566,7 +558,7 @@
 
     <h3>Critical Decisions</h3>
     <ul>
-      <li><strong>Don't pass turns hastily</strong> &mdash; one missed road or port trade can cost the game</li>
+      <li><strong>Don't pass turns hastily</strong>, one missed road or port trade can cost the game</li>
       <li>Always consider: should I port and build, or hold for a better roll?</li>
       <li>Holding at 7 cards is risky but sometimes necessary for a big play</li>
       <li>When you're one point away, every action must be deliberate</li>
@@ -577,7 +569,7 @@
       <li>If you get plowed or look behind, opponents trade with you more freely</li>
       <li>Hidden VPs from dev cards are your stealth win condition</li>
       <li>OWS naturally looks weaker on the board than road-based strategies, which is an advantage</li>
-      <li>OWS is excellent at catching up from behind &mdash; a sudden city + army reveal can jump you from 5 to 10</li>
+      <li>OWS is excellent at catching up from behind, a sudden city + army reveal can jump you from 5 to 10</li>
     </ul>
   </section>
 
@@ -588,11 +580,11 @@
       <tr><th>Path</th><th>Components</th></tr>
       <tr>
         <td><span class="tag">Primary</span></td>
-        <td>2 cities + Largest Army + 2 settlements + 1&ndash;2 hidden VPs</td>
+        <td>2 cities + Largest Army + 2 settlements + 1-2 hidden VPs</td>
       </tr>
       <tr>
         <td><span class="tag">Hybrid</span></td>
-        <td>2 cities + Longest Road + 2&ndash;3 settlements</td>
+        <td>2 cities + Longest Road + 2-3 settlements</td>
       </tr>
       <tr>
         <td><span class="tag">Pure OWS</span></td>
@@ -609,14 +601,14 @@
     <h3>Placement Checklist</h3>
     <table>
       <tr><th>#</th><th>Rule</th></tr>
-      <tr><td>1</td><td>Check sand tile position &mdash; determines board space</td></tr>
+      <tr><td>1</td><td>Check sand tile position, determines board space</td></tr>
       <tr><td>2</td><td>Identify all 10+ pip spots</td></tr>
-      <tr><td>3</td><td>Count scarce resources &mdash; most valuable to control</td></tr>
+      <tr><td>3</td><td>Count scarce resources, most valuable to control</td></tr>
       <tr><td>4</td><td>Filter by diversity: 3 unique resources &gt; 2</td></tr>
       <tr><td>5</td><td>Check port access within reach</td></tr>
       <tr><td>6</td><td>Prioritize corner ore/wheat (rarely blocked)</td></tr>
       <tr><td>7</td><td>Look for coordinated rolls (ore+wheat same number)</td></tr>
-      <tr><td>8</td><td>Simulate all 4 placements &mdash; pick the one that balances best for you</td></tr>
+      <tr><td>8</td><td>Simulate all 4 placements, pick the one that balances best for you</td></tr>
       <tr><td>9</td><td>Check board edges for 2nd settlement viability</td></tr>
       <tr><td>10</td><td>Point roads toward 2 settlement spots, not 1</td></tr>
       <tr><td>11</td><td>Deny monster positions from opponents (defensive picks)</td></tr>
@@ -642,13 +634,13 @@
     <h3>Key Principles</h3>
     <ul>
       <li>Dev cards &gt; settlements when expansion spots produce poorly</li>
-      <li>Knights are shields, not swords &mdash; defend your hexes first</li>
-      <li>Sheep is worthless late &mdash; spend it early</li>
-      <li>Looking weak is a feature &mdash; hidden VPs win games</li>
+      <li>Knights are shields, not swords, defend your hexes first</li>
+      <li>Sheep is worthless late, spend it early</li>
+      <li>Looking weak is a feature, hidden VPs win games</li>
       <li>One good trade out of 29 attempts can win the game</li>
-      <li>OWS catches up from behind &mdash; fewer visible VPs = better trades</li>
-      <li>Corner resources are king &mdash; solo-blocking is rare</li>
-      <li>Never settle just to settle &mdash; if the spot is bad, buy dev cards</li>
+      <li>OWS catches up from behind, fewer visible VPs = better trades</li>
+      <li>Corner resources are king, solo-blocking is rare</li>
+      <li>Never settle just to settle, if the spot is bad, buy dev cards</li>
     </ul>
   </section>
 </main>
